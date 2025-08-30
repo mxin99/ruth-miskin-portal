@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome - Ruth Miskin Portal</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <h1>Welcome, {{ account.name }}!</h1>
+    
+    <div class="welcome-info">
+        <p>You are logged in.</p>
+        <p class="user-info">ID: {{ account.id }}</p>
+        <p class="user-info">Email: {{ account.email }}</p>
+        <p class="user-info">School: {{ account.school.establishment_name }}</p>
+    </div>
+    
+    <div class="logout-bar">
+        <div>
+            <a href="{% url 'home:index' %}" class="btn-primary">Return to Home</a>
+        </div>
+        <form action="{% url 'accounts:logout' %}" method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn-secondary">Logout</button>
+        </form>
+    </div>
+
+
+
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruth Miskin Portal</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <h1>Ruth Miskin Portal</h1>
+    
+    {% if user.is_authenticated %}
+        <div class="user-info">
+            <p class="welcome-message">Hello, {{ user.name }}! <a href="{% url 'home:welcome' %}" class="link-primary">Go to Welcome Page</a></p>
+            <form method="post" action="{% url 'accounts:logout' %}" class="logout-form">
+                {% csrf_token %}
+                <button type="submit" class="btn-secondary">Logout</button>
+            </form>
+        </div>
+    {% else %}
+        <div class="auth-links">
+            <p><a href="{% url 'accounts:login' %}">Login</a></p>
+            <p><a href="{% url 'accounts:register' %}">Register</a></p>
+        </div>
+    {% endif %}
+</body>
+</html>
